@@ -23,7 +23,7 @@ Assume the user is **not a programmer**. They may never have seen a terminal.
 ## The loop
 1. `/start`: one-time setup. Checks the computer, creates the private `my/` folder.
 2. `/grill-cv`: reads the current CV, questions it hard, builds the facts file and a much stronger master CV.
-3. `/apply <job link>`: studies the posting, scores the fit, writes the tailored CV and cover letter, prepares form answers and outreach notes. Also `/apply update`, `/apply find`, `/apply retro`.
+3. `/apply <job link>`: studies the posting, scores the fit, writes the tailored CV and cover letter, prepares form answers and outreach notes. If asked, fills in the form and stops before Submit. Also `/apply update`, `/apply find`, `/apply retro`.
 4. `/brand-cv`: restyles the finished CV and letter in the company's own visual language.
 5. `/tracker`: opens the dashboard of all applications.
 
@@ -36,6 +36,7 @@ If the user just pastes a job link, that means `/apply`. If they attach or paste
 | The master CV (everything true, plain format) | `my/profile/master-cv.md` |
 | Contact details, preferences and pay floor | `my/profile/contact.json`, `my/profile/preferences.json` |
 | One folder per application | `my/applications/<date>-<company>-<role>/` |
+| What is known about each company (job site, form quirks, pay, its visual style) | `my/companies/<company>.md` |
 | What this user's search has taught us | `my/learnings.md` |
 | What earlier searches taught (read before every application) | `LEARNINGS.md` |
 | Local habits per country | `markets/` |
@@ -44,6 +45,9 @@ If the user just pastes a job link, that means `/apply`. If they attach or paste
 ## Scripts
 - `node scripts/render.mjs <application folder>`: makes the PDFs and checks them. Needs Node 18+ and any Chromium-based browser.
 - `node scripts/tracker.mjs --open`: status in the terminal plus the dashboard page.
+- `node scripts/fetch-posting.mjs <job link>`: reads a posting and its form questions from the company's job board (Greenhouse, Ashby) and starts the application folder.
+- `node scripts/find-jobs.mjs <greenhouse|ashby> <board> --where "<places>" --role "<words>"`: a company's current openings.
+- `node scripts/form-fill.mjs <application folder>`: prepares scripts that fill in a Greenhouse form in the browser. Only when the user asks; it never submits.
 - `node scripts/study-site.mjs <url> <folder>`: fonts, colours and screenshots of a company site, for `/brand-cv`.
 - `node scripts/fetch-fonts.mjs <folder> "<families>"`: open-licence fonts.
 

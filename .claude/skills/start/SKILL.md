@@ -19,7 +19,7 @@ ls "/Applications/Google Chrome.app" "/Applications/Microsoft Edge.app" "/Applic
 
 ## 2. Create the private workspace
 ```bash
-mkdir -p my/profile my/applications
+mkdir -p my/profile my/applications my/companies
 [ -f my/profile/contact.json ] || cp templates/profile/contact.json templates/profile/preferences.json my/profile/
 [ -f my/learnings.md ] || printf '# My learnings\n\nWhat my own applications have taught me. Newest first. These overrule LEARNINGS.md.\n' > my/learnings.md
 ```

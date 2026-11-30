@@ -2,3 +2,6 @@ my/
 node_modules/
 .DS_Store
 *.log
+
+# Scratch scripts for pre-filling forms (they contain contact details)
+.playwright-mcp/

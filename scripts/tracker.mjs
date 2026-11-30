@@ -33,6 +33,11 @@ if (sent.length) {
   console.log("Replies by channel (reached a first conversation or further):");
   for (const [k, list] of by("channel")) console.log(`  ${k}: ${list.filter((a) => reached(a) >= 1).length} of ${list.length}`);
 }
+const companies = by("company").sort((a, b) => b[1].length - a[1].length);
+if (companies.some(([, l]) => l.length > 1)) {
+  console.log("By company (sent · got a conversation · still waiting):");
+  for (const [k, list] of companies) console.log(`  ${k}: ${list.length} · ${list.filter((a) => reached(a) >= 1).length} · ${list.filter((a) => a.status === "applied").length}`);
+}
 const due = sent.filter((a) => a.status === "applied" && days(a) >= 10);
 if (due.length) console.log(`Worth a follow-up (10+ days, no reply): ${due.map((a) => a.company).join(", ")}`);
 
@@ -53,6 +58,7 @@ td span{color:#555}td i{font-style:normal;color:#fff;border-radius:99px;padding:
 </style></head><body><main><h1>Job search tracker</h1><p class="sub">Updated ${today()} · ${apps.length} applications · private, on this computer only</p>
 <h2>How far they got</h2><div class="cards">${funnel || "<div><span>Nothing sent yet</span></div>"}</div>
 ${channels ? `<h2>Which way in works</h2><div class="cards">${channels}</div>` : ""}
+${companies.length > 1 ? `<h2>By company</h2><div class="cards">${companies.map(([k, l]) => `<div><strong>${l.length}</strong><span>${e(k)}</span><em>${l.filter((a) => reached(a) >= 1).length} conversation${l.filter((a) => reached(a) >= 1).length === 1 ? "" : "s"} · ${l.filter((a) => a.status === "applied").length} waiting</em></div>`).join("")}</div>` : ""}
 <h2>Applications</h2><div class="wrap"><table><tr><th>Date</th><th>Company and role</th><th>Status</th><th>Way in</th><th>Fit</th><th>Latest</th><th>Folder</th></tr>${rows || '<tr><td colspan="7">No applications yet. Give Claude a job link to start.</td></tr>'}</table></div></main></body></html>`);
 console.log(`Dashboard: my/tracker.html`);
 if (process.argv.includes("--open")) spawnSync(process.platform === "darwin" ? "open" : process.platform === "win32" ? "explorer" : "xdg-open", [path.join(MY, "tracker.html")]);

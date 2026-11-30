@@ -17,6 +17,7 @@ Worked examples of the distilled notes: `examples/nous-research.md` (an illustra
 | Site measurements and screenshots | `node scripts/study-site.mjs <url> <folder>` |
 | Open-licence fonts | `node scripts/fetch-fonts.mjs <folder> "<families>"` |
 | Output, per application | `my/applications/<folder>/brand/` |
+| The company's style notes, kept for the next application | `my/companies/<company>.md`, under "Brand study" |
 
 ## Hard rules
 1. **Same words.** Styled PDFs are built from the application's `cv.md` and `cover-letter.md`. Never edit text inside `brand/`. Any extra line the design adds (a caption, a label, a panel) must be a fact from `facts.md`.
@@ -32,6 +33,8 @@ Worked examples of the distilled notes: `examples/nous-research.md` (an illustra
 The application has a finished `cv.md` and `cover-letter.md` whose plain PDFs pass `scripts/render.mjs`. If not, finish `/apply` first. Tell the user what you're about to do in one sentence and that it takes a few minutes.
 
 ### 2. Study the site (do not guess from memory)
+**Reuse first.** If `my/companies/<company>.md` already has a "Brand study" from an earlier application, copy that application's `brand/` folder (without the PDFs), change the role and the facts shown, and go to step 6. Study the site again only if it has visibly changed.
+
 For the **home page, the careers or job page, and one product or "about" page**:
 ```bash
 node scripts/study-site.mjs <url> my/applications/<folder>/brand/study/<page-name>
@@ -55,6 +58,8 @@ One page, in the shape of the files in `examples/`. The last two lines matter mo
 - **Mapping:** how each of their habits becomes part of a CV (their hero title → the name; their nav → the contact line; their feature panel → the summary).
 - **Not used:** what you deliberately left out (logo, mascot, slogan).
 
+Copy the notes into `my/companies/<company>.md` under a "Brand study" heading, with the name of this application folder, so the next application to the same company can reuse them.
+
 ### 4. Copy the template and theme it
 ```bash
 mkdir -p my/applications/<folder>/brand && cp .claude/skills/brand-cv/template/*.mjs my/applications/<folder>/brand/
@@ -67,7 +72,9 @@ Then edit `brand/build.mjs`:
 
 ### 5. Draw the artwork in `brand/art.mjs`
 - Match their **technique**; choose the **user's subjects**. A marketer: a results chart, a campaign calendar, a phone showing a post, an audience map. An engineer: a terminal, a diagram of what they built. A designer: their own grid and type.
-- If the site has **no illustration**, don't add any. Borrow its diagrams and panels instead, and fill them with the user's facts (see `examples/cloudflare.md`).
+- If the site has **no illustration**, don't add any. Borrow its diagrams and panels instead, and fill them with the user's facts (see `examples/cloudflare.md`). A site whose imagery is its own product (dashboards, charts, app screens) gets a panel in that manner showing the user's results.
+- **A chart must not invent data.** To show a real result ("returns fell from 12% to 4%"), draw a simple curve between the two true end points, label only those, and say it is schematic. To show a count, draw that many identical marks. No made-up series, no invented statuses.
+- Words inside the artwork end up in the PDF's text, where résumé software reads them. Keep them to facts, and keep gap words out.
 - The toolkit: `canvas(cols, rows)` gives `glow`, `rect`, `ellipse`, `line`, `sparkle`, `stars`, `rain`, `sprite`, `paint`, then `toSVG({ ink, paper })`. Draw 12×12 glyphs as rows of "X" and ".".
 - For another technique, write a new generator with the same exports (`banner(cols, rows, opts)`, `card(glyph, opts)`): strokes for line art, circles on a grid for halftone, blurred shapes for gradients.
 - Look at the art alone before laying out: write the SVG into a small HTML page, screenshot it with `scripts/lib.mjs`'s `screenshot()`, and read the image. Expect two or three rounds.
@@ -89,6 +96,9 @@ node my/applications/<folder>/brand/build.mjs
 - Add an event to `meta.json` and the files under `files` (`cv_styled`, `letter_styled`).
 - Delete `brand/study/` screenshots if the user wants the folder tidy; keep `brand-notes.md`.
 
+## Several roles at one company
+Build the layout once. Put what differs per role (the role title, where page 2 starts, type size, the facts in the panel) in a small `theme.json` beside `build.mjs`, have `build.mjs` read it, and copy the folder to each application. Check every CV separately: a longer summary can push a page over.
+
 ## What has worked
 - Measure before you design. Eyeballing misreads fonts: what looked like a monospace label was a condensed sans.
 - The name set in their display face, at their scale, does most of the work. The rest is restraint: their two or three colours, their hairlines, their spacing.
@@ -96,3 +106,4 @@ node my/applications/<folder>/brand/build.mjs
 - Artwork that carries the user's own story reads as theirs, in the company's hand.
 - A small colophon ("original artwork, drawn in code for this application") turns the styling into a portfolio piece, and makes clear nothing was lifted.
 - First-render faults to expect: colliding nav items, lines overflowing a panel, wrapping footers, too much empty space.
+- Screenshots taken while a cookie banner is open hide half the page. Trust the measurements, or dismiss the banner first.

@@ -1,6 +1,6 @@
 # Learnings: what earlier job searches taught
 
-These come from a real search run with this loop (about 20 applications over 3 years, mostly to one large tech company, plus a few others in 2026). They are observations from one person in one market, so treat them as starting assumptions and let `my/learnings.md` overrule them as your own evidence comes in.
+These come from a real search run with this loop (about 25 applications over 3 years, mostly to one large tech company, plus several others in 2026). They are observations from one person in one market, so treat them as starting assumptions and let `my/learnings.md` overrule them as your own evidence comes in.
 
 Each entry is **what happened → what to do**.
 
@@ -26,6 +26,11 @@ Each entry is **what happened → what to do**.
 - **L-09.** Re-applying to the same role title with the same CV never worked. The one repeat that did had a new way in.
   → Before re-applying, change something real: the way in first, then new evidence, or a different team.
 
+- **L-19.** A cold application with fit 60 was rejected by template the same day: the fastest reply of all. The role's central requirement had no evidence behind it, and the job was in another country from the candidate's address. A styled CV and a carefully filled form changed nothing. By then, five cold applications with fit from 60 to 86 had all been rejected before any call.
+  → Don't spend an application when the role's central requirement is a gap, or when it needs a move you haven't raised with anyone. Under about fit 65 with no way in, skip it or find the person first.
+- **L-20.** Three applications to one company on the same day were accepted without complaint, and each got its own answer.
+  → Applying to more than one role at a company is fine if each has its own tailored CV. Expect each to be judged alone.
+
 ## The CV and the letter
 - **L-10.** An early draft inflated numbers ("100+ users" for 30). It was caught only because every number had to trace to a confirmed fact.
   → Every number comes from the facts file. If you can't defend it in an interview, it doesn't go in.
@@ -47,3 +52,11 @@ Each entry is **what happened → what to do**.
   → Don't call an application dead before about 6 weeks. Follow up once after 10 working days.
 - **L-18.** Building the facts file took about 20 questions the first time, and nothing after: every later application reused it.
   → Do `/grill-cv` properly once. It is the most valuable hour of the whole search.
+
+## Tools and time
+- **L-21.** The same loop was first built around one company, then stretched by hand over seven others, each time working around tools that assumed the first one.
+  → Keep a short note per company (where its jobs are listed, what its form asks, what it pays, what its site looks like). The second application there takes a fraction of the time.
+- **L-22.** Reading a posting straight from the company's job board gave the full text and the exact form questions, where the careers page gave a blocked or half-loaded page.
+  → Try the job board first (`scripts/fetch-posting.mjs`), and paste by hand only when that fails.
+- **L-23.** A form filled in by script the moment the page loaded came back with its first two fields empty; the page had redrawn itself. A phone number typed with its country code beside a country picker risked a doubled code, and one of two languages silently failed to stick.
+  → When filling a form for someone: wait for the page to settle, read every field back, and leave the personal questions and the Submit button to them.
