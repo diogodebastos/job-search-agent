@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Start an application folder from a job link, when the job is on Greenhouse or Ashby.
+/* Start an application folder from a job link, when the job is on Greenhouse, Ashby or Lever.
  *   node scripts/fetch-posting.mjs <posting link> [--board <name>]
  * Writes my/applications/<today>-<company>-<role>/posting.md (the posting, its form
  * questions) and meta.json (only if missing). Exit code 3 means "this site can't be
@@ -12,7 +12,7 @@ const args = process.argv.slice(2);
 const board = args.includes("--board") ? args[args.indexOf("--board") + 1] : null;
 const link = args.find((a) => /^https?:/.test(a));
 const ref = link && parsePostingRef(link, board);
-if (!ref) { console.log("Not a Greenhouse or Ashby link. Fetch the page, or ask the user to paste the posting text."); process.exit(3); }
+if (!ref) { console.log("Not a Greenhouse, Ashby or Lever link. Fetch the page, or ask the user to paste the posting text."); process.exit(3); }
 
 let p;
 try { p = await fetchPosting(ref); } catch (e) {

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Prepare two browser scripts that pre-fill a Greenhouse application form. They never submit.
+/* Prepare two browser scripts that pre-fill a Greenhouse or Ashby application form. They never submit.
  *   node scripts/form-fill.mjs my/applications/<folder> [--cv <pdf inside the folder>]
  *
  * Use this only when the user asks you to fill the form in for them. It needs a
@@ -19,10 +19,13 @@
  *                { "label": "In what cities", "options": ["Lisbon", "Remote"] } ],   dropdowns, by part of the label
  *     "leave": ["Gender", "consent"] }                              questions only the user may answer
  * Name, email, phone (dial code picked separately), LinkedIn, website and the CV come from the profile.
+ * An Ashby form (a jobs.ashbyhq.com link) uses the same file, plus "location": "Lisbon, Portugal" for its
+ * location questions; its questions are read from the job board first. See form-fill-ashby.mjs.
  */
 import fs from "fs";
 import path from "path";
-import { ROOT, readJson, contact } from "./lib.mjs";
+import { ROOT, readJson, contact, parsePostingRef, ashbyForm } from "./lib.mjs";
+import { planForm, ashbyScripts } from "./form-fill-ashby.mjs";
 
 const args = process.argv.slice(2);
 const dir = args[0] && !args[0].startsWith("--") ? path.resolve(args[0]) : null;
@@ -33,6 +36,19 @@ const base = (c.name || "CV").trim().replace(/[^\p{L}\p{N}]+/gu, "_").replace(/^
 const cvArg = args.includes("--cv") ? args[args.indexOf("--cv") + 1] : null;
 const cv = [cvArg && path.join(dir, cvArg), path.join(dir, "brand", `${base}_CV.pdf`), path.join(dir, `${base}_CV.pdf`)].filter(Boolean).find((f) => fs.existsSync(f));
 if (!cv) { console.log("No CV PDF in the folder yet: run render.mjs first."); process.exit(2); }
+
+const ref = parsePostingRef(meta.url);
+if (ref?.ats === "ashby") {
+  let fields;
+  try { fields = await ashbyForm(ref.board, ref.id); } catch { console.log("Could not read this form's questions from Ashby. Fill it in by hand, following the rules in the apply skill."); process.exit(3); }
+  const letter = [path.join(path.dirname(cv), `${base}_Cover_Letter.pdf`), path.join(dir, `${base}_Cover_Letter.pdf`)].find((f) => fs.existsSync(f)) ?? null;
+  const plan = planForm(fields, answers, c, { cv, letter });
+  const scripts = ashbyScripts({ key: ref.id, form: `https://jobs.ashbyhq.com/${ref.board}/${ref.id}/application`, company: meta.company, role: meta.role }, plan);
+  save(scripts.fill, scripts.check);
+  if (plan.missing.length) console.log(`Required questions with no answer in form-fill.json (they will read EMPTY; ask the user, never guess):\n${plan.missing.map((q) => `  - ${q}`).join("\n")}`);
+  process.exit(0);
+}
+
 const [first, ...rest] = (c.name ?? "").trim().split(/\s+/);
 const phone = (c.phone ?? "").trim(), dial = phone.match(/^\+(\d{1,3})[\s-]/)?.[1] ?? null;
 const u = new URL(meta.url);
@@ -113,10 +129,14 @@ const check = `async (page) => {
 }
 `;
 
-for (const src of [fill, check]) new Function("return (" + src + ")"); /* fail here, not in the browser, if a script is malformed */
-const out = path.join(ROOT, ".playwright-mcp", path.basename(dir));
-fs.mkdirSync(out, { recursive: true });
-fs.writeFileSync(path.join(out, "fill.js"), fill);
-fs.writeFileSync(path.join(out, "check.js"), check);
-console.log(`${path.relative(ROOT, out)}/fill.js and check.js are ready (CV: ${path.relative(dir, cv)}).`);
-console.log("Open the posting in the browser, run fill.js, then check.js. Leave Submit, any CAPTCHA and the YOURS fields to the user.");
+save(fill, check);
+
+function save(fill, check) {
+  for (const src of [fill, check]) new Function("return (" + src + ")"); /* fail here, not in the browser, if a script is malformed */
+  const out = path.join(ROOT, ".playwright-mcp", path.basename(dir));
+  fs.mkdirSync(out, { recursive: true });
+  fs.writeFileSync(path.join(out, "fill.js"), fill);
+  fs.writeFileSync(path.join(out, "check.js"), check);
+  console.log(`${path.relative(ROOT, out)}/fill.js and check.js are ready (CV: ${path.relative(dir, cv)}).`);
+  console.log("Open the posting in the browser, run fill.js, then check.js. Leave Submit, any CAPTCHA and the YOURS fields to the user.");
+}
