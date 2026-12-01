@@ -8,5 +8,17 @@
   "pay_floor": { "amount": null, "currency": "EUR", "period": "year, gross", "note": "Below this, Claude warns you before you spend an application." },
   "deal_breakers": [],
   "nice_to_have": [],
-  "market": "portugal"
+  "market": "portugal",
+  "agent": {
+    "_note": "Only for agent mode (/agent). Plain words, not patterns: a word matches whole words in a job title, and a star at the end (market*) means any ending. After changing anything here, Claude runs `node scripts/agent.mjs setup --refresh`.",
+    "places": ["lisbon", "lisboa", "portugal"],
+    "role_words": ["marketing", "brand", "growth"],
+    "roles_to_skip": {
+      "sales": ["sales", "account executive", "business development"],
+      "too junior": ["intern", "internship", "trainee", "junior"]
+    },
+    "contracts_to_skip": ["internship", "temporary", "freelance"],
+    "industries_to_skip": [],
+    "wait_after_rejection_days": 90
+  }
 }

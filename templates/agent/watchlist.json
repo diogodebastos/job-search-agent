@@ -1,0 +1,7 @@
+{
+  "_note": "Private once copied to my/watchlist.json. The companies whose job boards agent mode reads. `ats` is greenhouse, ashby or lever; `board` is the company's name in its job-board links (boards.greenhouse.io/<board>, jobs.ashbyhq.com/<board>, jobs.lever.co/<board>). Optional per company: `places` (a pattern, instead of your usual places), `industry` (checked against the industries you skip), `review` (a reason to hold its roles for you to look at), `exclude` (a reason to drop them all), `off` (true: do not read it). The two companies below are invented: replace them.",
+  "companies": [
+    { "company": "Acme", "ats": "greenhouse", "board": "acme" },
+    { "company": "Example Corp", "ats": "ashby", "board": "example-corp", "industry": "software", "review": "check where the team sits before applying" }
+  ]
+}
