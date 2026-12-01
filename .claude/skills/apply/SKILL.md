@@ -17,7 +17,7 @@ Follow `CLAUDE.md`: plain language, the truth rule, and **you prepare, the user 
 - If `my/companies/<company>.md` exists, read it: it holds what earlier applications to this company taught (its job site, the form's quirks, pay, where teams sit, its visual style).
 
 ### 2. Get the posting
-- Try the job board first: `node scripts/fetch-posting.mjs <link>`. Many companies publish jobs through Greenhouse or Ashby, and the script reads the posting and the application form's questions straight from there, then creates the folder with `posting.md` and `meta.json`. If it says the board name is unknown, find it in the careers page's source and pass `--board <name>`.
+- Try the job board first: `node scripts/fetch-posting.mjs <link>`. Many companies publish jobs through Greenhouse, Ashby or Lever, and the script reads the posting and the application form's questions straight from there, then creates the folder with `posting.md` and `meta.json`. If it says the board name is unknown, find it in the careers page's source and pass `--board <name>`.
 - If the script says it can't read this site, fetch the link yourself. Many job sites block robots or need a login (LinkedIn especially). If you get no real text, don't guess: ask the user to open the page, select all, copy and paste it here.
 - If the page shows application form questions, note them too.
 - If the script did not create it, create the folder `my/applications/<today>-<company>-<short-role>/` (lowercase, hyphens) and save:
@@ -86,7 +86,7 @@ Offer `/brand-cv` when a person is likely to open the files (smaller companies, 
 Tell them exactly what to do, as a short numbered list: which files to upload, which answers to paste, which note to send to whom.
 
 **If they ask you to fill in the form for them** ("fill it in, I'll press submit"), and a browser tool is available:
-- On a Greenhouse form with a browser tool that runs Playwright code: write `form-fill.json` in the application folder (see the top of `scripts/form-fill.mjs`), run `node scripts/form-fill.mjs my/applications/<folder>`, open the posting in the browser, then run the two scripts it wrote: `fill.js`, then `check.js`. The check lists every field as `ok`, `YOURS` (left for the user) or `EMPTY` (required and missing). Fix every `EMPTY`.
+- On a Greenhouse or Ashby form with a browser tool that runs Playwright code: write `form-fill.json` in the application folder (see the top of `scripts/form-fill.mjs`), run `node scripts/form-fill.mjs my/applications/<folder>`, open the posting in the browser, then run the two scripts it wrote: `fill.js`, then `check.js`. The check lists every field as `ok`, `YOURS` (left for the user) or `EMPTY` (required and missing). Fix every `EMPTY`.
 - With any other form or browser tool, fill it in by hand and follow the same rules:
   - wait until the page has finished loading before typing, then check the first fields again at the end (forms filled too early lose them);
   - if the phone box has its own country picker, choose the country there and type the number without the country code;
@@ -108,7 +108,7 @@ Events and the status each sets: `screen` (first call with a recruiter) → `scr
 
 ## Mode: `find <company or keywords>`
 - Look at the company's own careers page first; job boards go stale. Search the web for "<company> careers" plus the role, never with the user's personal details.
-- If the company uses Greenhouse or Ashby (the careers page's links or source mention `greenhouse.io` or `ashbyhq.com`), list the openings directly: `node scripts/find-jobs.mjs <greenhouse|ashby> <board> --where "<places>" --role "<words>"`. It is complete and current, and it marks roles already applied to. Record the board name in the company note.
+- If the company uses Greenhouse, Ashby or Lever (the careers page's links or source mention `greenhouse.io`, `ashbyhq.com` or `lever.co`), list the openings directly: `node scripts/find-jobs.mjs <greenhouse|ashby|lever> <board> --where "<places>" --role "<words>"`. It is complete and current, and it marks roles already applied to. Record the board name in the company note.
 - Check where the team really sits: a role can list an office the posting's text never mentions, and the work may be elsewhere. Say so when you see it.
 - List what's open that matches `preferences.json`: title, location, link, pay if stated, and a one-line reason it could fit. Mark anything under the pay floor.
 - Recommend one or two to apply to. Don't start an application until the user picks.
