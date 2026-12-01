@@ -60,3 +60,11 @@ Each entry is **what happened → what to do**.
   → Try the job board first (`scripts/fetch-posting.mjs`), and paste by hand only when that fails.
 - **L-23.** A form filled in by script the moment the page loaded came back with its first two fields empty; the page had redrawn itself. A phone number typed with its country code beside a country picker risked a doubled code, and one of two languages silently failed to stick.
   → When filling a form for someone: wait for the page to settle, read every field back, and leave the personal questions and the Submit button to them.
+
+## Letting it look for jobs (agent mode)
+- **L-24.** Once the job boards were read by script, finding roles became nearly free. The odds of a cold application did not move: the only application that had reached an interview was still the one with a person behind it.
+  → Spend the time the scan saves on the way in. For every role worth preparing, look for a person first, and keep doing that beside the queue.
+- **L-25.** Application forms ask things no file has an answer to: a notice period, a pay expectation, a yes or no about something the facts file is silent on. When a script fills the form, the tempting move is a plausible guess, and a guess there is a false statement in the user's name.
+  → Never send a form with an unanswered question, and never guess one. Read every field back; an empty required field stops everything and becomes a question for the user.
+- **L-26.** One site emailed a security code after Submit was pressed; another showed a CAPTCHA, twice. Neither was a failure: the form was finished and correct, and only a person could do the last step.
+  → When a site asks for a person, wait for the person. Leave the window open with the form filled, say exactly what is needed, and record the application only when the page confirms it.

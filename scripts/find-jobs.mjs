@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-/* List a company's openings straight from its job board (Greenhouse or Ashby).
- *   node scripts/find-jobs.mjs <greenhouse|ashby> <board> [--where "lisbon|portugal|remote"] [--role "marketing|brand"]
+/* List a company's openings straight from its job board (Greenhouse, Ashby or Lever).
+ *   node scripts/find-jobs.mjs <greenhouse|ashby|lever> <board> [--where "lisbon|portugal|remote"] [--role "marketing|brand"]
  * --where and --role are case-insensitive patterns; leave them out to list everything.
  * Marks roles the user has already applied to. Reads nothing private except my/applications. */
 import fs from "fs";
@@ -10,7 +10,7 @@ import { MY, readJson, listOpenings } from "./lib.mjs";
 const args = process.argv.slice(2);
 const opt = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : null);
 const [ats, board] = args.filter((a, i) => !a.startsWith("--") && !args[i - 1]?.startsWith("--"));
-if (!ats || !board) { console.log('usage: find-jobs.mjs <greenhouse|ashby> <board> [--where "<places>"] [--role "<words>"]'); process.exit(2); }
+if (!ats || !board) { console.log('usage: find-jobs.mjs <greenhouse|ashby|lever> <board> [--where "<places>"] [--role "<words>"]'); process.exit(2); }
 const where = opt("--where") && new RegExp(opt("--where"), "i"), role = opt("--role") && new RegExp(opt("--role"), "i");
 
 let jobs;
